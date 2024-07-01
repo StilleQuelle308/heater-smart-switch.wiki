@@ -3,7 +3,7 @@
 My family and I have been living in a single-family home in the Saarland, Germany, for about twenty years now. In addition to a gas-condensing boiler, we heat our hot water with a solar thermal system. To save the 12 watts of standby consumption, I switch the heating off completely in the summer because the output of the solar system is sufficient to keep the water warm at all times. There were years when I turned it off at the end of April and did not turn it back on until early November. This year was different. There have been many periods of bad weather that have forced me to turn the heater on from time to time. The problem is that I sometimes forget to turn it on - I only notice when someone wants to take a shower and the water isn't hot enough. It can also happen that I forget to turn it off when the sun has been shining again for a long time. I thought it was time to automate the whole thing.
 ## Preconditions
 * I already use some **Shelly smart switches** to control shutters and lights, so it's natural for me to use Shelly devices for this project too.
-* My house already has a building **monitoring system** with about 25 sensors, mainly temperatures but also some other environmental sensors.
+* My house already has a self-made building **monitoring system** with about 25 sensors, mainly temperatures but also some other environmental sensors.
 * The monitoring system is based on **MQTT** and a free serverless cloud broker from HiveMQ, which I also want to use to communicate with the Shelly device.
 * I have already played around with **Node-Red** and thought this might be a good use case for a first serious project.
 ## Installing the Shelly smart switch
@@ -21,8 +21,26 @@ At least for the initial setup, I started with three sensors for the switching l
 * The **temperature of the hot water** tank. I have three sensors attached to the tank, but for this use case, I have only selected the middle one. As before, I want the heater to turn on when the hot water temperature drops below a certain level. The heater will then immediately start charging the tank.
 * The third is the **temperature of the return flow** of the charging circuit. If this temperature drops below 50°C again, the charging is finished.
 
-The first sensor mentioned is a wireless sensor for temperature and humidity that I read via Tinkerforge hardware. The last two sensors are DS18B20 One-Wire sensors that are connected to a Raspberry Pi Pico W. The detailed logic will be shown later on in the corresponding function of the Node-Red flow.
+The first sensor mentioned is a wireless temperature and humidity sensor that I read via Tinkerforge hardware. The last two sensors are DS18B20 One-Wire sensors connected to a Raspberry Pi Pico W. The detailed logic will be shown later in the corresponding function of the Node-Red flow.
 <p align="center">
 <img src="https://github.com/StilleQuelle308/heater-smart-switch/blob/cdbf730ac37a280512572c99506025223e157c41/docs/images/outdoor-sensor.jpg" alt="drawing" width="360"/>
 <img src="https://github.com/StilleQuelle308/heater-smart-switch/blob/cdbf730ac37a280512572c99506025223e157c41/docs/images/hot-water-sensor.jpg" alt="drawing" width="360"/>
 <img src="https://github.com/StilleQuelle308/heater-smart-switch/blob/cdbf730ac37a280512572c99506025223e157c41/docs/images/sensor-return-flow.jpg" alt="drawing" width="360"/></p>
+
+## Node Red
+All of the sensor data from the aforementioned building monitoring is collected by a Raspbery Pi Zero-based edge device that outputs a compressed JSON bundle. The Shelly devices cast and consume their specific payloads on specific MQTT topics. Now we need something in the middle to glue it all together. My first impression of Node-Red was that it could do just that. Node-Red currently runs on Kubernetes (see [NodeRed-On-Rancher](https://github.com/StilleQuelle308/nodered-on-rancher)) but for production use I will most likely move it to a Raspberry Pi. This is the flow I created to consume the sensor data, apply the switching logic, and send the commands to the Shelly PM1 Mini Gen3:
+<p align="center">
+<img src="https://github.com/StilleQuelle308/heater-smart-switch/blob/cdbf730ac37a280512572c99506025223e157c41/docs/images/node-red-flow.png" alt="drawing"/></p>
+
+### Explanation
+* The **purple nodes** are the MQTT connectors. All are connected to the same broker, but the one on the left subscribes to home monitoring, and the two on the right publish to the Shelly-specific command topic.
+* The **red node** is a sub-flow that processes the incoming message. The raw data is a JSON structure that is compressed and Base64 encoded. The output of the node is the original JSON.
+* The **yellowish nodes** simply convert the output of the switching logic (0/1) into regular MQTT messages that can be consumed by the Shelly switch. This could actually be simplified to a single branch, but for ease of understanding and debugging, I kept the two branches for switching on and off.
+* The only purpose of the **green nodes** is to produce the debug output on the right.
+* The **orange node** named "Heater Switching Logic" is the actual worker node that decides whether to turn the heater on or off. Please see its JavaScript function below!
+<p align="center">
+<img src="https://github.com/StilleQuelle308/heater-smart-switch/blob/cdbf730ac37a280512572c99506025223e157c41/docs/images/node-red-function.png" alt="drawing"/></p>
+
+
+
+
