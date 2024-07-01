@@ -7,6 +7,16 @@ My family and I have been living in a single-family home in the Saarland, German
 * The monitoring system is based on MQTT and a free serverless cloud broker from HiveMQ, which I also want to use to communicate with the Shelly device.
 * I have already played around with Node-Red and thought this might be a good use case for a first serious project.
 ## Installing the Shelly smart switch
-As the maximum current of the gas condensing boiler is well below 8A, I opted for the Shelly 1PM Mini Gen3. Installation is quite simple, as there is enough space in the housing of the heater. The heater is connected directly to the mains, just behind an emergency switch in the next room. The photo below shows the installation of the switch.
+Since the maximum current of the gas condensing boiler is well below 8A, I chose the Shelly 1PM Mini Gen3, which has the added benefit of allowing me to measure the power consumption when the heater is on. Installation was quite simple, as there is enough space in the housing of the heater. The heater is connected directly to the mains, just behind an emergency switch in the next room. The photo below shows the installation of the switch.
 <p align="center">
 <img src="https://github.com/StilleQuelle308/heater-smart-switch/blob/a815dc6b0c8965cd9c91005711169262d57d338b/docs/images/shelly-switch.jpg" alt="drawing" width="640"/></p>
+Once the MQTT connection has been configured in the Shelly Smart Control app, everything should be ready for the next steps. I configured it as shown in the dialog below (sorry for the German UI), and a first test with HiveMQ's web client worked immediately.
+<br><br>
+<p align="center">
+<img src="https://github.com/StilleQuelle308/heater-smart-switch/blob/cdbf730ac37a280512572c99506025223e157c41/docs/images/mqtt-config.jpg" alt="drawing" width="480"/></p>
+
+## The sensors involved
+I need three sensors for the switching logic:
+* The outdoor temperature on the north side of the house. I want the heater to turn on when the temperature drops below a certain level.
+* The temperature of the hot water tank. I have three sensors attached to the tank, but for this use case I have only selected the middle one. As before, I want the heater to turn on when the hot water temperature drops below a certain level. The heater will then immediately start charging the tank.
+* The third is the temperature of the return from the charging circuit. If this temperature drops below 50°C again, the charging is finished.
