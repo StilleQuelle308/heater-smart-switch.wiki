@@ -41,6 +41,12 @@ All of the sensor data from the aforementioned building monitoring is collected 
 <p align="center">
 <img src="https://github.com/StilleQuelle308/heater-smart-switch/blob/cdbf730ac37a280512572c99506025223e157c41/docs/images/node-red-function.png" alt="drawing"/></p>
 
+## Conclusion
+* This combination of components, by which I mean **MQTT**, **Node-Red** and **Shelly** devices, is quite powerful.
+* I have been using **HiveMQ**'s free serverless cloud broker for years and find it very secure, reliable and convenient.
+* As for **Node-Red**, I'm a newbie, but I think it has great potential for this kind of connectivity, and it's fun to work with.
+* Meanwhile, I have become a big fan of **Shelly** devices. The Shelly **1PM MINI Gen3** I used for this project is really tiny but still packed with power. Look at all the options you have in terms of switching logic, scheduler, power metering, external control via MQTT, just to name the most important ones for me.
+
 
 
 
