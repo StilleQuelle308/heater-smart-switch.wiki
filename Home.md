@@ -27,7 +27,7 @@ The first sensor mentioned is a wireless temperature and humidity sensor that I 
 <img src="https://github.com/StilleQuelle308/heater-smart-switch/blob/cdbf730ac37a280512572c99506025223e157c41/docs/images/hot-water-sensor.jpg" alt="drawing" width="360"/>
 <img src="https://github.com/StilleQuelle308/heater-smart-switch/blob/cdbf730ac37a280512572c99506025223e157c41/docs/images/sensor-return-flow.jpg" alt="drawing" width="360"/></p>
 
-## Node Red
+## Node-Red
 All of the sensor data from the aforementioned building monitoring is collected by a Raspbery Pi Zero-based edge device that outputs a compressed JSON bundle. The Shelly devices cast and consume their specific payloads on specific MQTT topics. Now we need something in the middle to glue it all together. My first impression of Node-Red was that it could do just that. Node-Red currently runs on Kubernetes (see [NodeRed-On-Rancher](https://github.com/StilleQuelle308/nodered-on-rancher)) but for production use I will most likely move it to a Raspberry Pi. This is the flow I created to consume the sensor data, apply the switching logic, and send the commands to the Shelly PM1 Mini Gen3:
 <p align="center">
 <img src="https://github.com/StilleQuelle308/heater-smart-switch/blob/cdbf730ac37a280512572c99506025223e157c41/docs/images/node-red-flow.png" alt="drawing"/></p>
