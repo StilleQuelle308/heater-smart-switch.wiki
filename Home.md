@@ -45,7 +45,7 @@ All of the sensor data from the aforementioned building monitoring is collected 
 ### Shelly command messages
 For the sake of completeness, I want to shed more light on the Shelly MQTT commands that control the heater's power switch. You can also see them in the debug window next to the Node-Red flow.
 ```
-  Topic: shelly1pmmini3-<device-id>/command/switch:0
+  Topic: shelly1pmmini3-<device_id>/command/switch:0
 Payload: on|off
 ```
 More information about the MQTT commands in the [Shelly Technical Documentation](https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Switch#turn-switch-on-with-toggle_after-over-mqtt-example).
@@ -57,8 +57,8 @@ More information about the MQTT commands in the [Shelly Technical Documentation]
 * Meanwhile, I have become a big fan of **Shelly** devices. The Shelly **1PM MINI Gen3** I used for this project is really tiny but still packed with power. Look at all the options you have in terms of switching logic, scheduler, power metering, external control via MQTT, just to name the most important ones for me.
 ## Outlook
 As I mentioned before, the toolset I used for this project is pretty powerful and gave me a lot of new ideas on how to automate our home. Just to name a few:
-* Some sort of geofencing that opens the garage door for me when I drive up. The door is already equipped with a Shelly 1 MINI Gen3.
-* I could control the awning on our patio with a Shelly Plus 2PM and an attached Shelly Plus AddOn and a few sensors (wind speed, solar radiation, rainfall).
-* It would also be interesting to add the sensors on the Shelly AddOn to my existing building monitoring system. This should be possible using MQTT.
+* Some sort of geofencing that opens the garage door for me when I drive up. The door is already equipped with a **Shelly 1 MINI Gen3**.
+* I could control the awning on our patio with a **Shelly Plus 2PM** and an attached **Shelly Plus AddOn** and a few sensors (wind speed, solar radiation, rainfall).
+* It would also be interesting to add the sensors on the **Shelly AddOn** to my existing building monitoring system. This should be possible using MQTT.
 
 As far as the current project is concerned, I will certainly have to tweak my switching logic for the heating in winter. It may be sufficient for summer, but I suspect I will need more sophisticated logic for winter.
