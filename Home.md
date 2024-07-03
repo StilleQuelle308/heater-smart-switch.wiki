@@ -38,15 +38,27 @@ All of the sensor data from the aforementioned building monitoring is collected 
 * The **yellowish nodes** simply convert the output of the switching logic (0/1) into regular MQTT messages that can be consumed by the Shelly switch. This could actually be simplified to a single branch, but for ease of understanding and debugging, I kept the two branches for switching on and off.
 * The only purpose of the **green nodes** is to produce the debug output on the right.
 * The **orange node** named "Heater Switching Logic" is the actual worker node that decides whether to turn the heater on or off. Please see its JavaScript function below!
+### Worker function
 <p align="center">
 <img src="https://github.com/StilleQuelle308/heater-smart-switch/blob/cdbf730ac37a280512572c99506025223e157c41/docs/images/node-red-function.png" alt="drawing"/></p>
+
+### Shelly command messages
+For the sake of completeness, I want to shed more light on the Shelly MQTT commands that control the heater's power switch. You can also see them in the debug window next to the Node-Red flow.
+```
+  Topic: shelly1pmmini3-<device-id>/command/switch:0
+Payload: on|off
+```
+More information about the MQTT commands in the [Shelly Technical Documentation](https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Switch#turn-switch-on-with-toggle_after-over-mqtt-example).
 
 ## Conclusion
 * This combination of components, by which I mean **MQTT**, **Node-Red** and **Shelly** devices, is quite powerful.
 * I have been using **HiveMQ**'s free serverless cloud broker for years and find it very secure, reliable and convenient.
 * As for **Node-Red**, I'm a newbie, but I think it has great potential for this kind of connectivity, and it's fun to work with.
 * Meanwhile, I have become a big fan of **Shelly** devices. The Shelly **1PM MINI Gen3** I used for this project is really tiny but still packed with power. Look at all the options you have in terms of switching logic, scheduler, power metering, external control via MQTT, just to name the most important ones for me.
+## Outlook
+As I mentioned before, the toolset I used for this project is pretty powerful and gave me a lot of new ideas on how to automate our home. Just to name a few:
+* Some sort of geofencing that opens the garage door for me when I drive up. The door is already equipped with a Shelly 1 MINI Gen3.
+* I could control the awning on our patio with a Shelly Plus 2PM and an attached Shelly Plus AddOn and a few sensors (wind speed, solar radiation, rainfall).
+* It would also be interesting to add the sensors on the Shelly AddOn to my existing building monitoring system. This should be possible using MQTT.
 
-
-
-
+As far as the current project is concerned, I will certainly have to tweak my switching logic for the heating in winter. It may be sufficient for summer, but I suspect I will need more sophisticated logic for winter.
